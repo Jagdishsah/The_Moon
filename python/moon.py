@@ -187,7 +187,7 @@ def render_html(info):
 </div>
 <p class="next">Next full moon: <strong>{next_full}</strong><br>
 Next new moon: <strong>{next_new}</strong></p>
-<p class="links"><a href="../index.html">The Moon</a> · <a href="moonwater.html">Moonwater</a></p>
+<p class="links"><a href="index.html">The Moon</a> · <a href="moonwater.html">Moonwater</a></p>
 </main>
 </body>
 </html>

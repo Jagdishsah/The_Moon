@@ -1724,6 +1724,14 @@ section { position: relative; }
 
 .footer-links a:hover { color: var(--gold); }
 
+.footer-links .footer-index {
+  font-size: 9px;
+  letter-spacing: .04em;
+  opacity: .55;
+}
+
+.footer-links .footer-index:hover { opacity: 1; }
+
 /* Responsive -------------------------------------------------------------- */
 
 @media (min-width: 1260px) {

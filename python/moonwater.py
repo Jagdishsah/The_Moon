@@ -390,7 +390,7 @@ HTML_TEMPLATE = r"""<!doctype html>
 
   <footer>
     <span>tap the water · let something surface</span>
-    <span><a href="../index.html">The Moon</a> · <a href="moon.html">Moon Card</a> · __WHEN__</span>
+    <span><a href="index.html">The Moon</a> · <a href="moon.html">Moon Card</a> · __WHEN__</span>
   </footer>
 </main>
 

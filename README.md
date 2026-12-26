@@ -9,7 +9,8 @@ Open the public site: https://jagdishsah.github.io/The_Moon/
 ## Layout
 
 ```text
-index.html             landing page
+index.html             opens the interactive poem (home)
+web/index.html         collection index: Moon Card, Moonwater, The Lit Side
 web/moon.html          generated Moon Card
 web/moonwater.html     generated Moonwater
 web/the-lit-side.html  The Lit Side (interactive poem)
@@ -58,7 +59,9 @@ site can be served straight from the repository root by GitHub Pages.
 ## The Lit Side
 
 `web/the-lit-side.html`, with separate `the-lit-side.css` and
-`the-lit-side.js`, is an interactive expression of the anonymous poem
+`the-lit-side.js`, is the site's home page: root `index.html` opens it, and
+the poem's footer has a small `index.html` link to the collection index at
+`web/index.html`. It is an interactive expression of the anonymous poem
 *The Lit Side* in six movements.
 
 - **The wall** — move the pointer to shine a light across the plaster and
