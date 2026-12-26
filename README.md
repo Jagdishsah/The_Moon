@@ -1,18 +1,22 @@
 # The_Moon
 She is The Moon!
 
-A small collection of moonlit code. Standard library only.
+A small collection of moonlit code. Standard library Python and vanilla
+JavaScript only.
 
 Open the public site: https://jagdishsah.github.io/The_Moon/
 
 ## Layout
 
 ```text
-index.html          landing page
-web/moon.html       generated Moon Card
-web/moonwater.html  generated Moonwater
-python/moon.py      Moon Card calculator and card generator
-python/moonwater.py Moonwater generator (uses moon.py)
+index.html             landing page
+web/moon.html          generated Moon Card
+web/moonwater.html     generated Moonwater
+web/the-lit-side.html  The Lit Side (interactive poem)
+web/the-lit-side.css   poem styles
+web/the-lit-side.js    poem interactions
+python/moon.py         Moon Card calculator and card generator
+python/moonwater.py    Moonwater generator (uses moon.py)
 ```
 
 ## Moon Card
@@ -50,3 +54,26 @@ cd python
 
 Generated pages (`web/moon.html`, `web/moonwater.html`) are committed so the
 site can be served straight from the repository root by GitHub Pages.
+
+## The Lit Side
+
+`web/the-lit-side.html`, with separate `the-lit-side.css` and
+`the-lit-side.js`, is an interactive expression of the anonymous poem
+*The Lit Side* in six movements.
+
+- **The wall** — move the pointer to shine a light across the plaster and
+  tap or press Enter to knock; ripple rings answer.
+- **The lit side** — drag across the moon (or use arrow keys) to turn it from
+  full light to its far side.
+- **Rough draft** — tap the casement to open one side of the window, and
+  move over the closed pane to wipe a clear patch in the fog.
+- **The cautious voice** — press and hold the button to lean on the door;
+  release and it closes again.
+- **Cathedral, exit** — switch between heart and brain to rebuild the scene
+  and light the matching poem line.
+- **Let you be the moon** — drag the moon across the sky, or let it drift,
+  to set its distance.
+
+It has a canvas starfield, a scroll progress rail, scroll-reveal lines, and
+full `prefers-reduced-motion` support. No build step, no external libraries,
+no network requests.

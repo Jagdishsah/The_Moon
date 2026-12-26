@@ -57,9 +57,10 @@ def moon_path(fraction: float, cx: float, cy: float, radius: float) -> str:
             a = -math.pi / 2.0 - math.pi * i / 48.0
             points.append((cx + radius * math.cos(a), cy + radius * math.sin(a)))
 
+    sign = 1.0 if fraction <= 0.5 else -1.0
     for i in range(1, 49):
         y = radius - 2.0 * radius * i / 48.0
-        x = cx + radius * k * math.sqrt(max(0.0, 1.0 - (y / radius) ** 2))
+        x = cx + sign * radius * k * math.sqrt(max(0.0, 1.0 - (y / radius) ** 2))
         points.append((x, cy + y))
 
     return "M " + " L ".join("%.2f,%.2f" % point for point in points) + " Z"

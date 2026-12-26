@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The Moon — a small collection of moonlit code: a phase-accurate Moon Card and Moonwater, an interactive lunar tide.">
+<meta name="description" content="The Moon — a small collection of moonlit code: a phase-accurate Moon Card, Moonwater, and The Lit Side, an interactive poem.">
 <title>The Moon</title>
 <style>
   :root {
@@ -85,7 +85,7 @@
   }
   .cards {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 16px;
     margin-top: clamp(30px, 5vw, 48px);
   }
@@ -124,6 +124,34 @@
       radial-gradient(circle at 66% 27%, #fffdf1 0 13%, transparent 14%),
       linear-gradient(180deg, #10203f 0 52%, #0a1a33 52% 100%);
     box-shadow: 0 0 32px rgba(108, 148, 208, .22);
+  }
+  .glyph.poem {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, #14213f 0 49.5%, #fff3da 50.5% 100%);
+    box-shadow: 0 0 32px rgba(255, 227, 168, .2);
+  }
+  .glyph.poem::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 7px;
+    bottom: 7px;
+    width: 1px;
+    transform: translateX(-50%);
+    background: rgba(255, 227, 168, .9);
+    box-shadow: 0 0 8px rgba(255, 227, 168, .5);
+  }
+  .glyph.poem::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 21px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .16);
+    box-shadow: 22px 10px 0 rgba(143, 124, 90, .28), 8px 17px 0 rgba(255, 255, 255, .1);
   }
   .card h2 {
     margin: 0;
@@ -176,7 +204,7 @@
   <header>
     <p class="eyebrow">a small collection of moonlit code</p>
     <h1>The Moon</h1>
-    <p class="lede">A phase calculator and a quiet tide. Two small, offline pieces written in standard-library Python and rendered as self-contained pages.</p>
+    <p class="lede">A phase calculator, a quiet tide, and a poem you can touch. Three small, offline pieces written in standard-library Python and vanilla JavaScript.</p>
   </header>
 
   <section class="cards" aria-label="Pieces">
@@ -192,13 +220,23 @@
       <p>A moon over a dark sea, its reflection shimmering. Tap the water to make ripples and let a line surface.</p>
       <span class="go">Open the tide →</span>
     </a>
+    <a class="card" href="web/the-lit-side.html">
+      <span class="glyph poem" aria-hidden="true"></span>
+      <h2>The Lit Side</h2>
+      <p>An interactive anonymous poem in six movements — knock on the wall, turn the moon, wipe the glass, lean on a door.</p>
+      <span class="go">Enter the poem →</span>
+    </a>
   </section>
 
   <p class="source">
     Python source:
     <a href="python/moon.py">moon.py</a> ·
     <a href="python/moonwater.py">moonwater.py</a>
-    &nbsp;— no dependencies, run with <code>--html</code> to rebuild the pages.
+    &nbsp;— no dependencies, run with <code>--html</code> to rebuild the pages.<br>
+    The Lit Side source:
+    <a href="web/the-lit-side.html">the-lit-side.html</a> ·
+    <a href="web/the-lit-side.css">the-lit-side.css</a> ·
+    <a href="web/the-lit-side.js">the-lit-side.js</a>
   </p>
 
   <footer>

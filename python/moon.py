@@ -94,9 +94,12 @@ def moon_svg(fraction):
             points.append((cx + radius * math.cos(a), cy + radius * math.sin(a)))
 
     # The terminator is an ellipse whose half-width is R*cos(phase angle).
+    # On the waning side (fraction > 0.5) the lit limb is the left one, so
+    # the terminator falls on the opposite side of centre.
+    sign = 1.0 if fraction <= 0.5 else -1.0
     for i in range(1, 49):
         y = radius - 2.0 * radius * i / 48.0
-        x = cx + radius * k * math.sqrt(max(0.0, 1.0 - (y / radius) ** 2))
+        x = cx + sign * radius * k * math.sqrt(max(0.0, 1.0 - (y / radius) ** 2))
         points.append((x, cy + y))
 
     path = "M " + " L ".join("%.2f,%.2f" % point for point in points) + " Z"

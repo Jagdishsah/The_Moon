@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Lit Side — an interactive anonymous poem in six movements. Touch the wall, turn the moon, open a window, lean on a door, and let the moon be.">
+<meta name="theme-color" content="#040814">
+<title>The Lit Side — an interactive poem</title>
+<link rel="stylesheet" href="the-lit-side.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html" aria-label="The Moon — home">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M 15.6 3.2 A 9.2 9.2 0 1 0 20.8 15.6 A 7.6 7.6 0 0 1 15.6 3.2 Z" fill="currentColor"/>
+      </svg>
+      <span>The Moon</span>
+    </a>
+    <nav class="topnav" aria-label="More from The Moon">
+      <a href="../index.html">Home</a>
+      <a href="moon.html">Moon Card</a>
+      <a href="moonwater.html">Moonwater</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Poem movements">
+  <button class="rail-btn" type="button" data-goto="top" aria-label="Beginning of the poem" title="Beginning">
+    <span aria-hidden="true">✦</span>
+  </button>
+  <button class="rail-btn" type="button" data-goto="movement-1" aria-label="Movement I — The wall" title="I · The wall"><span>I</span></button>
+  <button class="rail-btn" type="button" data-goto="movement-2" aria-label="Movement II — The lit side" title="II · The lit side"><span>II</span></button>
+  <button class="rail-btn" type="button" data-goto="movement-3" aria-label="Movement III — Rough draft" title="III · Rough draft"><span>III</span></button>
+  <button class="rail-btn" type="button" data-goto="movement-4" aria-label="Movement IV — The cautious voice" title="IV · The cautious voice"><span>IV</span></button>
+  <button class="rail-btn" type="button" data-goto="movement-5" aria-label="Movement V — Cathedral, exit" title="V · Cathedral, exit"><span>V</span></button>
+  <button class="rail-btn" type="button" data-goto="movement-6" aria-label="Movement VI — Let you be the moon" title="VI · Let you be the moon"><span>VI</span></button>
+</nav>
+
+<main id="top">
+  <!-- ─────────────────────────── Hero ─────────────────────────── -->
+  <section class="hero" id="hero" aria-labelledby="poem-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" style="--i:0">an anonymous poem</p>
+        <h1 class="hero-title reveal" id="poem-title" style="--i:1">
+          <span>The Lit</span>
+          <span class="hero-title-accent">Side</span>
+        </h1>
+        <p class="hero-lede reveal" style="--i:2">
+          Six movements about a wall, a moon, and the distance between
+          two people who never quite said the thing out loud.
+        </p>
+        <div class="hero-actions reveal" style="--i:3">
+          <a class="hero-cta" href="#movement-1">
+            <span>Enter the poem</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 12 4 V 20 M 5 13 L 12 20 L 19 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <p class="hero-hint">touch the wall · turn the moon · lean on a door</p>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" style="--i:2" aria-hidden="true">
+        <div class="hero-orb">
+          <svg class="hero-moon-svg" viewBox="0 0 560 560">
+            <defs>
+              <radialGradient id="heroHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffe6b0" stop-opacity=".34"/>
+                <stop offset="46%" stop-color="#f5c97a" stop-opacity=".1"/>
+                <stop offset="100%" stop-color="#f5c97a" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="heroLit" cx="34%" cy="28%" r="82%">
+                <stop offset="0%" stop-color="#fffdf4"/>
+                <stop offset="52%" stop-color="#f0e3c4"/>
+                <stop offset="100%" stop-color="#b9a178"/>
+              </radialGradient>
+              <radialGradient id="heroDark" cx="38%" cy="32%" r="78%">
+                <stop offset="0%" stop-color="#1e2e50"/>
+                <stop offset="100%" stop-color="#091122"/>
+              </radialGradient>
+              <clipPath id="heroSphere"><circle cx="280" cy="280" r="166"/></clipPath>
+              <clipPath id="heroRight"><rect x="280" y="0" width="280" height="560"/></clipPath>
+              <g id="heroCraters" fill="currentColor">
+                <circle cx="212" cy="216" r="21" opacity=".55"/>
+                <circle cx="346" cy="182" r="12" opacity=".5"/>
+                <ellipse cx="352" cy="292" rx="26" ry="19" opacity=".45"/>
+                <circle cx="246" cy="326" r="15" opacity=".5"/>
+                <circle cx="288" cy="248" r="8" opacity=".45"/>
+                <circle cx="178" cy="282" r="7" opacity=".4"/>
+                <ellipse cx="312" cy="376" rx="19" ry="12" opacity=".35"/>
+                <circle cx="394" cy="232" r="7" opacity=".4"/>
+                <circle cx="226" cy="158" r="6" opacity=".35"/>
+              </g>
+            </defs>
+
+            <circle class="hero-halo" cx="280" cy="280" r="258" fill="url(#heroHalo)"/>
+            <circle class="hero-ring" cx="280" cy="280" r="236" fill="none" stroke="rgba(255,227,168,.19)" stroke-width="1" stroke-dasharray="2 13"/>
+            <circle cx="280" cy="280" r="166" fill="url(#heroDark)" stroke="rgba(237,241,251,.16)" stroke-width="1"/>
+            <g clip-path="url(#heroSphere)">
+              <g color="#7f9fd6" opacity=".32"><use href="#heroCraters"/></g>
+              <g clip-path="url(#heroRight)">
+                <circle cx="280" cy="280" r="166" fill="url(#heroLit)"/>
+                <g color="#8f7c5a" opacity=".38"><use href="#heroCraters"/></g>
+              </g>
+            </g>
+            <line class="hero-seam" x1="280" y1="52" x2="280" y2="508" stroke="rgba(255,236,198,.62)" stroke-width="1"/>
+            <circle cx="280" cy="280" r="166" fill="none" stroke="rgba(237,241,251,.22)" stroke-width="1"/>
+            <circle class="hero-dot" cx="478" cy="142" r="3" fill="#ffe3a8"/>
+            <circle class="hero-dot hero-dot--slow" cx="118" cy="420" r="2" fill="#ffe3a8" opacity=".65"/>
+            <circle class="hero-dot" cx="438" cy="462" r="1.8" fill="#e7eefc" opacity=".6"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#movement-1" aria-label="Scroll to Movement I">
+      <span class="scroll-cue-line" aria-hidden="true"></span>
+      <span>scroll</span>
+    </a>
+  </section>
+
+  <!-- ─────────────────────────── I. The wall ─────────────────────────── -->
+  <section class="movement" id="movement-1" data-movement="1" aria-labelledby="m1-title">
+    <div class="wrap movement-inner">
+      <div class="scene scene--wall reveal" style="--i:0">
+        <div class="scene-bar">
+          <span class="tag">I · the wall</span>
+          <span class="hint">move to shine · tap to knock</span>
+        </div>
+        <button class="wall-stage" id="wallStage" type="button" aria-label="A thin wall between two rooms. Move to shine a light across it, or press to knock.">
+          <span class="wall-rooms" aria-hidden="true">
+            <span class="room room--left">
+              <span class="room-lamp"></span>
+              <span class="room-window"></span>
+              <span class="room-floor"></span>
+            </span>
+            <span class="room room--right">
+              <span class="room-frame"></span>
+              <span class="room-lamp room-lamp--cool"></span>
+              <span class="room-floor"></span>
+            </span>
+          </span>
+          <span class="wall-slab" aria-hidden="true">
+            <span class="wall-plaster"></span>
+            <span class="wall-seam"></span>
+            <span class="wall-sound"></span>
+          </span>
+          <span class="wall-light" aria-hidden="true"></span>
+          <span class="wall-ripples" id="wallRipples" aria-hidden="true"></span>
+          <span class="wall-prompt" aria-hidden="true">knock</span>
+        </button>
+        <p class="sr-only" id="wallStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="verse">
+        <p class="kicker reveal" style="--i:0">Movement I</p>
+        <h2 class="verse-title reveal" id="m1-title" style="--i:1">The wall</h2>
+        <div class="lines">
+          <span class="line reveal" style="--i:2">A wall thin enough to hear a life through,</span>
+          <span class="line reveal" style="--i:3">thick enough to keep me guessing.</span>
+          <span class="line reveal" style="--i:4">A borrowed story on a glowing screen</span>
+          <span class="line reveal" style="--i:5">told me how this was supposed to go,</span>
+          <span class="line reveal" style="--i:6">so I cast us both before you knew</span>
+          <span class="line reveal" style="--i:7">there was a script.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── II. The lit side ─────────────────────────── -->
+  <section class="movement movement--flip" id="movement-2" data-movement="2" aria-labelledby="m2-title">
+    <div class="wrap movement-inner">
+      <div class="scene scene--moon reveal" style="--i:0">
+        <div class="scene-bar">
+          <span class="tag">II · the lit side</span>
+          <span class="hint">drag to turn the moon</span>
+        </div>
+        <div class="moon-stage" id="moonDial" role="slider" tabindex="0" aria-label="Turn the moon between its lit side and its far side"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="lit side">
+          <span class="moon-stars" aria-hidden="true"></span>
+          <svg class="moon-svg" viewBox="0 0 400 400" aria-hidden="true">
+            <defs>
+              <radialGradient id="stageHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffe6b0" stop-opacity=".46"/>
+                <stop offset="48%" stop-color="#f5c97a" stop-opacity=".13"/>
+                <stop offset="100%" stop-color="#f5c97a" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="stageLit" cx="34%" cy="30%" r="80%">
+                <stop offset="0%" stop-color="#fffdf4"/>
+                <stop offset="50%" stop-color="#f1e4c6"/>
+                <stop offset="100%" stop-color="#bfa77c"/>
+              </radialGradient>
+              <radialGradient id="stageDark" cx="38%" cy="32%" r="82%">
+                <stop offset="0%" stop-color="#203154"/>
+                <stop offset="100%" stop-color="#091122"/>
+              </radialGradient>
+              <clipPath id="stageSphere"><circle cx="200" cy="200" r="132"/></clipPath>
+              <clipPath id="stageLitClip"><path id="moonClipShape" d="M 200 68 A 132 132 0 1 1 199.99 68 Z"/></clipPath>
+              <g id="stageCraters" fill="currentColor">
+                <circle cx="152" cy="158" r="17" opacity=".55"/>
+                <circle cx="238" cy="124" r="10" opacity=".5"/>
+                <ellipse cx="246" cy="222" rx="22" ry="16" opacity=".45"/>
+                <circle cx="176" cy="248" r="13" opacity=".5"/>
+                <circle cx="206" cy="182" r="7" opacity=".45"/>
+                <circle cx="132" cy="212" r="6" opacity=".4"/>
+                <ellipse cx="218" cy="282" rx="16" ry="10" opacity=".35"/>
+                <circle cx="271" cy="170" r="6" opacity=".4"/>
+                <circle cx="286" cy="258" r="5" opacity=".35"/>
+              </g>
+            </defs>
+            <circle class="moon-stage-halo" id="moonHalo" cx="200" cy="200" r="190" fill="url(#stageHalo)"/>
+            <circle cx="200" cy="200" r="132" fill="url(#stageDark)" stroke="rgba(237,241,251,.16)"/>
+            <g clip-path="url(#stageSphere)" color="#7192ca" opacity=".34"><use href="#stageCraters"/></g>
+            <g clip-path="url(#stageLitClip)">
+              <circle cx="200" cy="200" r="132" fill="url(#stageLit)"/>
+              <g color="#8f7c5a" opacity=".38"><use href="#stageCraters"/></g>
+            </g>
+            <circle cx="200" cy="200" r="132" fill="none" stroke="rgba(237,241,251,.24)"/>
+            <circle cx="200" cy="200" r="139" fill="none" stroke="rgba(255,227,168,.13)" stroke-dasharray="1 8"/>
+          </svg>
+          <div class="moon-readout">
+            <span class="moon-state" id="moonState" aria-hidden="true">the side I saw</span>
+            <span class="drag-tag" aria-hidden="true"><span class="drag-arrow">←</span> drag <span class="drag-arrow">→</span></span>
+          </div>
+        </div>
+        <div class="scene-foot">
+          <button class="action" id="moonToggle" type="button">Turn to the far side</button>
+          <span class="footnote">the moon has a back</span>
+        </div>
+      </div>
+
+      <div class="verse">
+        <p class="kicker reveal" style="--i:0">Movement II</p>
+        <h2 class="verse-title reveal" id="m2-title" style="--i:1">The lit side</h2>
+        <div class="lines">
+          <span class="line reveal" style="--i:2">You gave me the lit side:</span>
+          <span class="line reveal" style="--i:3">polite, quiet, careful with your light.</span>
+          <span class="line reveal" style="--i:4">I called you moon.</span>
+          <span class="line reveal" style="--i:5">I filled your dark with guesses</span>
+          <span class="line reveal" style="--i:6">and forgot the moon has a back</span>
+          <span class="line reveal" style="--i:7">I had never seen.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── III. Rough draft ─────────────────────────── -->
+  <section class="movement" id="movement-3" data-movement="3" aria-labelledby="m3-title">
+    <div class="wrap movement-inner">
+      <div class="scene scene--window reveal" style="--i:0">
+        <div class="scene-bar">
+          <span class="tag">III · rough draft</span>
+          <span class="hint">tap the window · wipe the closed pane</span>
+        </div>
+        <div class="window-stage" id="windowStage">
+          <div class="room-shadow" aria-hidden="true"></div>
+          <div class="window-frame" aria-hidden="true">
+            <div class="window-half window-left" id="windowLeft">
+              <div class="outside outside--rain">
+                <span class="rain rain--far"></span>
+                <span class="rain rain--near"></span>
+                <span class="cloud-glow"></span>
+                <span class="far-lights"></span>
+              </div>
+              <div class="casement" id="windowCasement">
+                <span class="casement-reflection"></span>
+                <span class="latch"></span>
+              </div>
+            </div>
+            <div class="window-half window-right" id="windowRight">
+              <div class="outside outside--clear">
+                <span class="night-stars"></span>
+                <span class="question-mark">?</span>
+              </div>
+              <div class="fog" id="windowFog"></div>
+              <span class="glass-sheen"></span>
+            </div>
+          </div>
+          <div class="window-caption" aria-hidden="true">
+            <span class="caption-left">my weather, open</span>
+            <span class="caption-right">yours, behind glass</span>
+          </div>
+        </div>
+        <div class="scene-foot">
+          <button class="action" id="windowToggle" type="button" aria-expanded="false" aria-controls="windowLeft">Open the window</button>
+          <span class="footnote" id="windowNote">one side stays shut</span>
+        </div>
+      </div>
+
+      <div class="verse">
+        <p class="kicker reveal" style="--i:0">Movement III</p>
+        <h2 class="verse-title reveal" id="m3-title" style="--i:1">Rough draft</h2>
+        <div class="lines">
+          <span class="line reveal" style="--i:2">I gave you the whole rough draft —</span>
+          <span class="line reveal" style="--i:3">the kind and the ugly, raw, unedited.</span>
+          <span class="line reveal" style="--i:4">You know the weather of me.</span>
+          <span class="line reveal" style="--i:5">I don't even know yours.</span>
+          <span class="line reveal" style="--i:6">I called that honesty.</span>
+          <span class="line reveal" style="--i:7">Maybe it was just a window</span>
+          <span class="line reveal" style="--i:8">open on one side.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── IV. The cautious voice ─────────────────────────── -->
+  <section class="movement movement--flip" id="movement-4" data-movement="4" aria-labelledby="m4-title">
+    <div class="wrap movement-inner">
+      <div class="scene scene--door reveal" style="--i:0">
+        <div class="scene-bar">
+          <span class="tag">IV · the cautious voice</span>
+          <span class="hint">press and hold — let it close</span>
+        </div>
+        <div class="door-stage" id="doorStage">
+          <div class="corridor" aria-hidden="true">
+            <span class="corridor-wall corridor-wall--left"></span>
+            <span class="corridor-wall corridor-wall--right"></span>
+            <span class="corridor-floor"></span>
+          </div>
+          <div class="door-frame" aria-hidden="true">
+            <div class="door-glow"></div>
+            <div class="door-panel" id="doorPanel">
+              <span class="door-inset"></span>
+              <span class="door-knob"></span>
+            </div>
+          </div>
+          <div class="door-status" id="doorStatus" aria-live="polite">barely open</div>
+        </div>
+        <div class="scene-foot">
+          <button class="action hold-btn" id="leanBtn" type="button" aria-describedby="doorHint">Hold to lean on the door</button>
+          <span class="footnote" id="doorHint">a sentence, not leaned on</span>
+        </div>
+      </div>
+
+      <div class="verse">
+        <p class="kicker reveal" style="--i:0">Movement IV</p>
+        <h2 class="verse-title reveal" id="m4-title" style="--i:1">The cautious voice</h2>
+        <div class="lines">
+          <span class="line reveal" style="--i:2">I was brave about every edge but this.</span>
+          <span class="line reveal" style="--i:3">A cautious voice said wait:</span>
+          <span class="line reveal" style="--i:4">wait until the rooms change,</span>
+          <span class="line reveal" style="--i:5">wait until the risk is smaller.</span>
+          <span class="line reveal" style="--i:6">The rooms changed.</span>
+          <span class="line reveal" style="--i:7">The risk stayed.</span>
+          <span class="line reveal" style="--i:8">Now we meet mostly by accident</span>
+          <span class="line reveal" style="--i:9">and say hi like a hand half-raised,</span>
+          <span class="line line--italic reveal" style="--i:10">how are you,</span>
+          <span class="line line--italic reveal" style="--i:11">where are you going,</span>
+          <span class="line reveal" style="--i:12">each sentence a door we don't lean on.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── V. Cathedral, exit ─────────────────────────── -->
+  <section class="movement" id="movement-5" data-movement="5" aria-labelledby="m5-title">
+    <div class="wrap movement-inner">
+      <div class="scene scene--choice reveal" id="choiceScene" data-mode="heart" style="--i:0">
+        <div class="scene-bar">
+          <span class="tag">V · cathedral, exit</span>
+          <span class="hint">choose what it builds</span>
+        </div>
+        <div class="choice-stage" id="choiceStage">
+          <div class="choice-art heart-art" aria-hidden="true">
+            <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="heartBg" cx="50%" cy="42%" r="72%">
+                  <stop offset="0%" stop-color="#271837"/>
+                  <stop offset="52%" stop-color="#120f24"/>
+                  <stop offset="100%" stop-color="#070a17"/>
+                </radialGradient>
+                <linearGradient id="heartGlass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffe0a6" stop-opacity=".55"/>
+                  <stop offset="48%" stop-color="#f08ea0" stop-opacity=".38"/>
+                  <stop offset="100%" stop-color="#8c8cff" stop-opacity=".42"/>
+                </linearGradient>
+                <radialGradient id="roseGlass" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff4d4" stop-opacity=".65"/>
+                  <stop offset="100%" stop-color="#ffb46e" stop-opacity=".08"/>
+                </radialGradient>
+                <filter id="heartBlur" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="16"/>
+                </filter>
+              </defs>
+              <rect width="600" height="520" fill="url(#heartBg)"/>
+              <g fill="#ffe3a8" opacity=".5">
+                <circle cx="84" cy="86" r="1.4"/><circle cx="148" cy="142" r="1"/><circle cx="478" cy="74" r="1.6"/>
+                <circle cx="526" cy="176" r="1"/><circle cx="92" cy="340" r="1.2"/><circle cx="506" cy="388" r="1.3"/>
+                <circle cx="132" cy="432" r="1"/><circle cx="434" cy="118" r="1.1"/>
+              </g>
+              <ellipse class="heart-glow" cx="300" cy="322" rx="190" ry="130" fill="#ffca82" opacity=".16" filter="url(#heartBlur)"/>
+
+              <!-- side arches -->
+              <g fill="none" stroke="#ffe3a8" stroke-linejoin="round">
+                <path d="M 128 470 L 128 316 Q 128 266 160 236 Q 194 266 194 316 L 194 470 Z" stroke-opacity=".42" stroke-width="1.1" fill="#f7b47a" fill-opacity=".07"/>
+                <path d="M 406 470 L 406 306 Q 406 254 440 224 Q 472 254 472 306 L 472 470 Z" stroke-opacity=".42" stroke-width="1.1" fill="#a995ff" fill-opacity=".08"/>
+                <path d="M 146 470 L 146 318 Q 146 282 160 260 Q 176 282 176 318 L 176 470" stroke-opacity=".3" stroke-width=".9"/>
+                <path d="M 424 470 L 424 310 Q 424 272 440 250 Q 455 272 455 310 L 455 470" stroke-opacity=".3" stroke-width=".9"/>
+              </g>
+
+              <!-- main arch glass -->
+              <path d="M 198 470 L 198 262 Q 198 174 300 96 Q 402 174 402 262 L 402 470 Z" fill="url(#heartGlass)" opacity=".3" stroke="#ffe3a8" stroke-width="1.5" stroke-opacity=".88" stroke-linejoin="round"/>
+
+              <!-- glass panes -->
+              <g>
+                <rect x="226" y="286" width="46" height="72" rx="3" fill="#ffc27c" opacity=".3"/>
+                <rect x="226" y="366" width="46" height="92" rx="3" fill="#ff9cae" opacity=".24"/>
+                <rect x="278" y="286" width="44" height="72" rx="3" fill="#ffe1a6" opacity=".25"/>
+                <rect x="278" y="366" width="44" height="92" rx="3" fill="#b3a0ff" opacity=".26"/>
+                <rect x="328" y="286" width="46" height="72" rx="3" fill="#ff9cae" opacity=".24"/>
+                <rect x="328" y="366" width="46" height="92" rx="3" fill="#ffc27c" opacity=".3"/>
+              </g>
+
+              <!-- rose window -->
+              <g transform="translate(300 214)">
+                <circle r="49" fill="url(#roseGlass)" stroke="#ffe3a8" stroke-width="1.3" stroke-opacity=".82"/>
+                <circle r="30" fill="none" stroke="#ffe3a8" stroke-width="1" stroke-opacity=".5"/>
+                <circle r="10" fill="#fff1cb" fill-opacity=".34" stroke="#ffe3a8" stroke-width="1" stroke-opacity=".65"/>
+                <g class="rose-spokes" stroke="#ffe3a8" stroke-width="1" stroke-opacity=".5">
+                  <line x1="0" y1="-49" x2="0" y2="-10"/>
+                  <line x1="0" y1="10" x2="0" y2="49"/>
+                  <line x1="-49" y1="0" x2="-10" y2="0"/>
+                  <line x1="10" y1="0" x2="49" y2="0"/>
+                  <line x1="-34.6" y1="-34.6" x2="-7.1" y2="-7.1"/>
+                  <line x1="7.1" y1="7.1" x2="34.6" y2="34.6"/>
+                  <line x1="34.6" y1="-34.6" x2="7.1" y2="-7.1"/>
+                  <line x1="-7.1" y1="7.1" x2="-34.6" y2="34.6"/>
+                </g>
+                <g class="rose-chips">
+                  <circle cx="0" cy="-39" r="5" fill="#ffd58c" opacity=".55"/>
+                  <circle cx="34" cy="-19" r="5" fill="#ff9fb1" opacity=".5"/>
+                  <circle cx="34" cy="19" r="5" fill="#a89aff" opacity=".5"/>
+                  <circle cx="0" cy="39" r="5" fill="#ffd58c" opacity=".55"/>
+                  <circle cx="-34" cy="19" r="5" fill="#ff9fb1" opacity=".5"/>
+                  <circle cx="-34" cy="-19" r="5" fill="#a89aff" opacity=".5"/>
+                </g>
+              </g>
+
+              <!-- mullions and outline -->
+              <g fill="none" stroke="#ffe3a8" stroke-linejoin="round">
+                <path d="M 218 470 L 218 264 Q 218 190 300 122 Q 382 190 382 264 L 382 470" stroke-opacity=".42" stroke-width="1"/>
+                <line x1="274" y1="268" x2="274" y2="470" stroke-opacity=".62" stroke-width="1.4"/>
+                <line x1="326" y1="268" x2="326" y2="470" stroke-opacity=".62" stroke-width="1.4"/>
+                <line x1="198" y1="470" x2="402" y2="470" stroke-opacity=".65" stroke-width="1.2"/>
+                <path d="M 164 470 H 436" stroke-opacity=".28" stroke-width="1"/>
+                <path d="M 284 470 L 300 462 L 316 470" stroke-opacity=".45" stroke-width="1"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="choice-art exit-art" aria-hidden="true">
+            <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="exitBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#07192a"/>
+                  <stop offset="100%" stop-color="#030b16"/>
+                </linearGradient>
+                <pattern id="exitGrid" width="34" height="34" patternUnits="userSpaceOnUse">
+                  <path d="M 34 0 H 0 V 34" fill="none" stroke="#64d5e8" stroke-opacity=".13"/>
+                </pattern>
+                <linearGradient id="exitDoor" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#9ffbe2" stop-opacity=".34"/>
+                  <stop offset="100%" stop-color="#3e8fae" stop-opacity=".08"/>
+                </linearGradient>
+                <filter id="exitBlur" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="18"/>
+                </filter>
+              </defs>
+              <rect width="600" height="520" fill="url(#exitBg)"/>
+              <rect width="600" height="520" fill="url(#exitGrid)"/>
+              <ellipse cx="421" cy="300" rx="92" ry="170" fill="#7ff5d1" opacity=".09" filter="url(#exitBlur)"/>
+
+              <g fill="none" stroke="#82e8f4" stroke-width="1">
+                <rect x="66" y="58" width="468" height="404" rx="8" stroke-opacity=".24"/>
+                <path d="M 66 118 H 534 M 66 402 H 534" stroke-opacity=".14" stroke-dasharray="4 8"/>
+                <path d="M 104 462 H 496 M 104 456 V 468 M 496 456 V 468" stroke-opacity=".3"/>
+                <path d="M 96 86 H 156 M 96 86 V 106" stroke-opacity=".35"/>
+                <path d="M 504 434 H 452 M 504 434 V 414" stroke-opacity=".35"/>
+                <circle cx="136" cy="210" r="23" stroke-opacity=".32"/>
+                <path d="M 136 187 V 233 M 113 210 H 159" stroke-opacity=".3"/>
+                <circle cx="136" cy="210" r="5" fill="#82e8f4" fill-opacity=".18" stroke-opacity=".35"/>
+              </g>
+
+              <text x="92" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2.4" fill="#82e8f4" fill-opacity=".55">PLAN 04 · EXIT</text>
+              <text x="424" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.6" fill="#82e8f4" fill-opacity=".45">not to scale</text>
+
+              <!-- doorway -->
+              <g>
+                <rect x="370" y="178" width="112" height="244" rx="2" fill="#04101c" stroke="#82e8f4" stroke-opacity=".7" stroke-width="1.5"/>
+                <rect x="381" y="190" width="90" height="232" fill="url(#exitDoor)"/>
+                <path d="M 370 178 L 296 218 L 296 388 L 370 422 Z" fill="#7ff5d1" fill-opacity=".07" stroke="#82e8f4" stroke-opacity=".46" stroke-width="1" stroke-dasharray="5 6"/>
+                <path d="M 370 178 Q 326 286 370 422" fill="none" stroke="#82e8f4" stroke-opacity=".28" stroke-width="1" stroke-dasharray="3 7"/>
+                <rect x="379" y="138" width="94" height="27" rx="4" fill="#7ff5d1" fill-opacity=".13" stroke="#7ff5d1" stroke-opacity=".8"/>
+                <text x="426" y="157" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="4.5" fill="#a5fce6">EXIT</text>
+              </g>
+
+              <!-- route line -->
+              <g fill="none" stroke="#8ff7dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="exit-path" d="M 98 356 H 204 V 300 H 326" stroke-dasharray="7 8" opacity=".78"/>
+                <path d="M 326 300 L 312 292 M 326 300 L 312 308" opacity=".9"/>
+                <circle cx="98" cy="356" r="4.5" fill="#8ff7dc" fill-opacity=".35" opacity=".8"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="choice-readout" aria-hidden="true">
+            <span class="choice-label choice-label--heart">my heart built a cathedral</span>
+            <span class="choice-label choice-label--exit">my brain built an exit</span>
+          </div>
+        </div>
+        <div class="scene-foot">
+          <div class="segmented" role="group" aria-label="Choose what the scene builds">
+            <button class="seg-btn is-active" type="button" data-choice="heart" aria-pressed="true">Heart · cathedral</button>
+            <button class="seg-btn" type="button" data-choice="exit" aria-pressed="false">Brain · exit</button>
+          </div>
+          <span class="footnote">neither checked the evidence</span>
+        </div>
+      </div>
+
+      <div class="verse">
+        <p class="kicker reveal" style="--i:0">Movement V</p>
+        <h2 class="verse-title reveal" id="m5-title" style="--i:1">Cathedral, exit</h2>
+        <div class="lines">
+          <span class="line reveal" style="--i:2">This semester you spoke first</span>
+          <span class="line reveal" style="--i:3">whenever our paths crossed.</span>
+          <span class="line reveal" data-choice-line="heart" style="--i:4">My heart built a cathedral from it.</span>
+          <span class="line reveal" data-choice-line="exit" style="--i:5">My brain built an exit.</span>
+          <span class="line reveal" style="--i:6">Neither checked the evidence.</span>
+          <span class="line reveal" style="--i:7">I can read almost anyone,</span>
+          <span class="line reveal" style="--i:8">know where the handles are —</span>
+          <span class="line reveal" style="--i:9">with you I put the keys down.</span>
+          <span class="line reveal" style="--i:10">I don't want to steer you.</span>
+          <span class="line reveal" style="--i:11">I want you to walk over</span>
+          <span class="line reveal" style="--i:12">because you want to.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── VI. Let you be the moon ─────────────────────────── -->
+  <section class="movement movement--flip" id="movement-6" data-movement="6" aria-labelledby="m6-title">
+    <div class="wrap movement-inner">
+      <div class="scene scene--distance reveal" style="--i:0">
+        <div class="scene-bar">
+          <span class="tag">VI · let you be the moon</span>
+          <span class="hint">drag the moon across the sky</span>
+        </div>
+        <div class="distance-stage" id="distanceStage" role="slider" tabindex="0" aria-label="Distance of the moon"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" aria-valuetext="mid distance — a light over there">
+          <div class="distance-sky" aria-hidden="true">
+            <span class="sky-constellation constellation-a"></span>
+            <span class="sky-constellation constellation-b"></span>
+            <svg class="distance-arc" viewBox="0 0 600 460" preserveAspectRatio="none">
+              <path d="M 74 350 C 190 190 404 132 538 200" fill="none" stroke="rgba(255,227,168,.2)" stroke-width="1" stroke-dasharray="2 9"/>
+            </svg>
+            <div class="skyline"></div>
+          </div>
+          <div class="distance-moon" id="distanceMoon" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <radialGradient id="finalHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffe6b0" stop-opacity=".44"/>
+                  <stop offset="46%" stop-color="#f5c97a" stop-opacity=".13"/>
+                  <stop offset="100%" stop-color="#f5c97a" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="finalLit" cx="34%" cy="30%" r="80%">
+                  <stop offset="0%" stop-color="#fffdf4"/>
+                  <stop offset="52%" stop-color="#f0e3c4"/>
+                  <stop offset="100%" stop-color="#bca47a"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="100" r="96" fill="url(#finalHalo)"/>
+              <circle cx="100" cy="100" r="56" fill="url(#finalLit)" stroke="rgba(255,247,228,.5)" stroke-width=".8"/>
+              <g fill="#8f7c5a" opacity=".36">
+                <circle cx="82" cy="84" r="9"/><circle cx="116" cy="76" r="5"/>
+                <ellipse cx="120" cy="108" rx="12" ry="8"/><circle cx="86" cy="118" r="6"/>
+                <circle cx="104" cy="96" r="3.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="distance-readout" aria-hidden="true">
+            <span id="distanceLabel">a light over there</span>
+          </div>
+          <div class="distance-ticks" aria-hidden="true">
+            <span>near</span><span>farther</span><span>its own sky</span>
+          </div>
+        </div>
+        <div class="scene-foot">
+          <button class="action" id="distanceBtn" type="button">Let it drift</button>
+          <span class="footnote">not a promise, not a plan</span>
+        </div>
+      </div>
+
+      <div class="verse">
+        <p class="kicker reveal" style="--i:0">Movement VI</p>
+        <h2 class="verse-title reveal" id="m6-title" style="--i:1">Let you be the moon</h2>
+        <div class="lines">
+          <span class="line reveal" style="--i:2">So I let you be the moon:</span>
+          <span class="line reveal" style="--i:3">a light over there,</span>
+          <span class="line reveal" style="--i:4">not a promise, not a plan.</span>
+          <span class="line reveal" style="--i:5">If you ever want to be a person instead,</span>
+          <span class="line reveal" style="--i:6">come closer.</span>
+          <span class="line reveal" style="--i:7">If not, I will stop calling the distance destiny.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-title">The Lit Side</p>
+        <p class="footer-note">an anonymous poem in six movements · no names, no places</p>
+      </div>
+      <nav class="footer-links" aria-label="More from The Moon">
+        <a href="../index.html">The Moon</a>
+        <a href="moon.html">Moon Card</a>
+        <a href="moonwater.html">Moonwater</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </div>
+  </footer>
+</main>
+
+<script src="the-lit-side.js"></script>
+</body>
+</html>
