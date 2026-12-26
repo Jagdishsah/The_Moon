@@ -8,7 +8,7 @@ surfaces each time you tap the water. Uses moon.py for the lunar phase.
 Usage:
     ./moonwater.py              # terminal note for now
     ./moonwater.py 2026-12-26   # another day
-    ./moonwater.py --html       # write moonwater.html
+    ./moonwater.py --html       # write ../web/moonwater.html
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 from moon import moon_info, parse_when
 
 BASE = Path(__file__).resolve().parent
-OUT = BASE / "moonwater.html"
+OUT = BASE.parent / "web" / "moonwater.html"
 
 LINES = [
     "The sea never asks the moon to stay.",
@@ -389,7 +389,7 @@ HTML_TEMPLATE = r"""<!doctype html>
 
   <footer>
     <span>tap the water · let something surface</span>
-    <span><a href="moon.html">Moon Card</a> · __WHEN__</span>
+    <span><a href="../index.html">The Moon</a> · <a href="moon.html">Moon Card</a> · __WHEN__</span>
   </footer>
 </main>
 

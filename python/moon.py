@@ -8,7 +8,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 BASE = Path(__file__).resolve().parent
-OUT = BASE / "moon.html"
+OUT = BASE.parent / "web" / "moon.html"
 TZ = ZoneInfo("Asia/Kathmandu")
 SYNODIC = 29.530588853
 REF_NEW_MOON = datetime(2000, 1, 6, 18, 14, tzinfo=timezone.utc)
@@ -184,7 +184,7 @@ def render_html(info):
 </div>
 <p class="next">Next full moon: <strong>{next_full}</strong><br>
 Next new moon: <strong>{next_new}</strong></p>
-<p class="links"><a href="moonwater.html">Moonwater</a></p>
+<p class="links"><a href="../index.html">The Moon</a> · <a href="moonwater.html">Moonwater</a></p>
 </main>
 </body>
 </html>
@@ -203,7 +203,7 @@ Next new moon: <strong>{next_new}</strong></p>
 def main():
     parser = argparse.ArgumentParser(description="Zara MoonCard")
     parser.add_argument("when", nargs="?", help="local date/time, e.g. 2026-12-20T21:00")
-    parser.add_argument("--html", action="store_true", help="write moon.html")
+    parser.add_argument("--html", action="store_true", help="write ../web/moon.html")
     args = parser.parse_args()
 
     info = moon_info(parse_when(args.when))

@@ -3,13 +3,26 @@ She is The Moon!
 
 A small collection of moonlit code. Standard library only.
 
+Open the public site: https://jagdishsah.github.io/The_Moon/
+
+## Layout
+
+```text
+index.html          landing page
+web/moon.html       generated Moon Card
+web/moonwater.html  generated Moonwater
+python/moon.py      Moon Card calculator and card generator
+python/moonwater.py Moonwater generator (uses moon.py)
+```
+
 ## Moon Card
 
-`moon.py` computes the lunar phase for Kathmandu (now, or a date you pass)
-and prints a text card. With `--html` it writes `moon.html`, an offline dark
-card with a sampled, phase-accurate SVG moon.
+`python/moon.py` computes the lunar phase for Kathmandu (now, or a date you
+pass) and prints a text card. With `--html` it writes `web/moon.html`, an
+offline dark card with a sampled, phase-accurate SVG moon.
 
 ```bash
+cd python
 ./moon.py
 ./moon.py 2026-12-26T21:00
 ./moon.py --html
@@ -22,17 +35,18 @@ terminator — not a generic circle.
 
 ## Moonwater
 
-`moonwater.py` turns the same phase into a small interactive tide: a moon over
-a dark sea, a column of shimmering reflection, and eight anonymous lines that
-surface one at a time when you tap the water. It prints a terminal note or
-writes `moonwater.html`, a self-contained page with inline SVG, CSS, and
-JavaScript and no dependencies.
+`python/moonwater.py` turns the same phase into a small interactive tide: a
+moon over a dark sea, a column of shimmering reflection, and eight anonymous
+lines that surface one at a time when you tap the water. It prints a terminal
+note or writes `web/moonwater.html`, a self-contained page with inline SVG,
+CSS, and JavaScript and no dependencies.
 
 ```bash
+cd python
 ./moonwater.py
 ./moonwater.py 2026-12-26
 ./moonwater.py --html
 ```
 
-Generated pages (`moon.html`, `moonwater.html`) are committed so the repo can
-be opened straight from disk.
+Generated pages (`web/moon.html`, `web/moonwater.html`) are committed so the
+site can be served straight from the repository root by GitHub Pages.
