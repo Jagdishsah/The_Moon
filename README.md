@@ -4,12 +4,13 @@ She is The Moon!
 A small collection of moonlit code. Standard library Python and vanilla
 JavaScript only.
 
-Open the public site: https://jagdishsah.github.io/The_Moon/
+Open the public site: https://moon.jagdishsah.com.np/
 
 ## Layout
 
 ```text
 index.html             opens the interactive poem (home)
+CNAME                  custom domain: moon.jagdishsah.com.np
 web/index.html         collection index: Moon Card, Moonwater, The Lit Side
 web/moon.html          generated Moon Card
 web/moonwater.html     generated Moonwater
