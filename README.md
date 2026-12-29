@@ -19,13 +19,17 @@ web/the-lit-side.css   poem styles
 web/the-lit-side.js    poem interactions
 python/moon.py         Moon Card calculator and card generator
 python/moonwater.py    Moonwater generator (uses moon.py)
+python/lunar-runtime.js shared estimate, embedded in live generated pages
+tests/lunar-runtime.test.js browser/Python parity and generation tests
 ```
 
 ## Moon Card
 
 `python/moon.py` computes the lunar phase for Kathmandu (now, or a date you
 pass) and prints a text card. With `--html` it writes `web/moon.html`, an
-offline dark card with a sampled, phase-accurate SVG moon.
+offline dark card with a sampled SVG estimate of the lunar phase. When
+generated without a specific date, it updates from the reader’s device clock
+in Kathmandu time; explicitly dated renders remain historical snapshots.
 
 ```bash
 cd python
@@ -55,7 +59,24 @@ cd python
 ```
 
 Generated pages (`web/moon.html`, `web/moonwater.html`) are committed so the
-site can be served straight from the repository root by GitHub Pages.
+site can be served straight from the repository root by GitHub Pages. Both
+live pages embed the same small JavaScript runtime; they refresh on load and
+once a minute while visible, with no network requests. Moonwater adjusts the
+stylized reflection to the estimated illumination without changing the poem
+lines or ripple interaction. A dated generated snapshot remains readable
+when JavaScript is off. Supplying a date/time with `--html` intentionally
+creates a fixed snapshot instead.
+
+The calculation is a mean-synodic approximation, not a precision astronomical
+ephemeris or a calculation of moonrise/local visibility. The visible card
+labels this limitation and the timestamp.
+
+Run the dependency-free parity and generation regressions from the repo root
+with Python 3 and Node.js:
+
+```bash
+node --test tests/lunar-runtime.test.js
+```
 
 ## The Lit Side
 

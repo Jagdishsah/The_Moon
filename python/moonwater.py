@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Moonwater: a small tide drawn from the real moon. Stdlib only.
 
-Prints a terminal note, or writes a self-contained page: a phase-accurate
-moon over a dark sea, a column of shimmering reflection, and a line that
+Prints a terminal note, or writes a self-contained page: an estimated lunar phase
+over a dark sea, a column of shimmering reflection, and a line that
 surfaces each time you tap the water. Uses moon.py for the lunar phase.
 
 Usage:
@@ -20,7 +20,7 @@ import math
 import random
 from pathlib import Path
 
-from moon import moon_info, parse_when
+from moon import moon_info, parse_when, lunar_runtime
 
 BASE = Path(__file__).resolve().parent
 OUT = BASE.parent / "web" / "moonwater.html"
@@ -315,22 +315,23 @@ HTML_TEMPLATE = r"""<!doctype html>
 </style>
 </head>
 <body>
-<main class="wrap">
+<main class="wrap"__LIVE_ATTR__>
   <header class="top">
     <div>
       <p class="eyebrow">a small lunar tide</p>
       <h1>Moonwater</h1>
     </div>
     <div class="phase">
-      <strong>__PHASE__</strong>
-      <span>__ILLUM__% lit · __WHEN__</span>
+      <strong data-lunar-name>__PHASE__</strong>
+      <span data-lunar-summary>__ILLUM__% lit · __WHEN__</span>
+      <span data-lunar-mode>Approximate · generated snapshot</span>
     </div>
   </header>
 
   <div class="stage">
     <svg id="scene" viewBox="0 0 900 620" role="img" aria-labelledby="sceneTitle sceneDesc">
       <title id="sceneTitle">Moonwater — a moon over a dark sea</title>
-      <desc id="sceneDesc">A phase-accurate moon hangs over a dark sea, with its reflection drawn in shifting lines. Tap or click the water to make ripples and surface a line.</desc>
+      <desc id="sceneDesc">An estimated lunar phase hangs over a dark sea, with its reflection drawn in shifting lines. Tap or click the water to make ripples and surface a line.</desc>
       <defs>
         <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#071128"/>
@@ -365,9 +366,9 @@ HTML_TEMPLATE = r"""<!doctype html>
       <g aria-hidden="true">__STARS__</g>
 
       <g class="moon" aria-hidden="true">
-        <circle class="moon-halo" cx="650" cy="150" r="188" fill="url(#moonHalo)"/>
+        <g data-lunar-glow opacity="__LIGHT__"><circle class="moon-halo" cx="650" cy="150" r="188" fill="url(#moonHalo)"/></g>
         <circle cx="650" cy="150" r="56" fill="#172139" stroke="#ffffff22" stroke-width="1"/>
-        <path d="__MOON_PATH__" fill="url(#moonLit)" filter="url(#moonGlow)"/>
+        <path d="__MOON_PATH__" fill="url(#moonLit)" filter="url(#moonGlow)" data-lunar-path data-cx="650" data-cy="150" data-radius="56"/>
         <circle cx="650" cy="150" r="56" fill="none" stroke="#ffffff22" stroke-width="1"/>
       </g>
 
@@ -377,8 +378,8 @@ HTML_TEMPLATE = r"""<!doctype html>
       <line x1="0" y1="400.5" x2="900" y2="400.5" stroke="#a9c1e5" stroke-width="1" opacity=".13"/>
 
       <g class="waves" aria-hidden="true">__WAVES__</g>
-      <ellipse cx="650" cy="413" rx="130" ry="17" fill="#ffd58c" opacity=".12" filter="url(#soft)" aria-hidden="true"/>
-      <g class="reflection" aria-hidden="true">__REFLECTION__</g>
+      <g data-lunar-glow opacity="__LIGHT__" aria-hidden="true"><ellipse cx="650" cy="413" rx="130" ry="17" fill="#ffd58c" opacity=".12" filter="url(#soft)"/></g>
+      <g class="reflection" data-lunar-glow opacity="__LIGHT__" aria-hidden="true">__REFLECTION__</g>
       <g id="ripples" aria-hidden="true"></g>
     </svg>
   </div>
@@ -390,10 +391,11 @@ HTML_TEMPLATE = r"""<!doctype html>
 
   <footer>
     <span>tap the water · let something surface</span>
-    <span><a href="index.html">The Moon</a> · <a href="moon.html">Moon Card</a> · __WHEN__</span>
+    <span><a href="index.html">Collection</a> · <a href="moon.html">Moon Card</a> · <span data-lunar-when>__WHEN__</span></span>
   </footer>
 </main>
 
+__RUNTIME__
 <script>
 (function () {
   var LINES = __LINES_JSON__;
@@ -480,12 +482,15 @@ HTML_TEMPLATE = r"""<!doctype html>
 """
 
 
-def render_html(info: dict) -> str:
+def render_html(info: dict, live: bool = False) -> str:
     when = info["when"].strftime("%Y-%m-%d %H:%M NPT")
     phase = html.escape(info["name"])
     page = HTML_TEMPLATE
     replacements = {
         "__PHASE__": phase,
+        "__LIVE_ATTR__": ' data-lunar-live data-lunar-title="Moonwater"' if live else "",
+        "__RUNTIME__": lunar_runtime(live),
+        "__LIGHT__": "%.3f" % (0.10 + 0.90 * info["illumination"]),
         "__ILLUM__": "%.1f" % (info["illumination"] * 100.0),
         "__WHEN__": html.escape(when),
         "__STARS__": build_stars(),
@@ -508,7 +513,7 @@ def main() -> None:
 
     info = moon_info(parse_when(args.when))
     if args.html:
-        OUT.write_text(render_html(info), encoding="utf-8")
+        OUT.write_text(render_html(info, live=args.when is None), encoding="utf-8")
         print("wrote %s — %s, %.1f%% lit" % (OUT, info["name"], info["illumination"] * 100.0))
     else:
         print(render_terminal(info))

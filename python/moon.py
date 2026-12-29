@@ -103,7 +103,7 @@ def moon_svg(fraction):
         points.append((x, cy + y))
 
     path = "M " + " L ".join("%.2f,%.2f" % point for point in points) + " Z"
-    return f"""<svg viewBox="0 0 200 200" role="img" aria-label="Moon phase">
+    return f"""<svg viewBox="0 0 200 200" role="img" aria-label="Moon phase" data-lunar-image>
   <defs>
     <radialGradient id="lit" cx="35%" cy="32%" r="75%">
       <stop offset="0%" stop-color="#fffdf1"/>
@@ -116,7 +116,7 @@ def moon_svg(fraction):
     </filter>
   </defs>
   <circle cx="100" cy="100" r="82" fill="#171a2b" stroke="#ffffff22" stroke-width="1"/>
-  <path d="{path}" fill="url(#lit)" filter="url(#glow)"/>
+  <path d="{path}" fill="url(#lit)" filter="url(#glow)" data-lunar-path data-cx="100" data-cy="100" data-radius="82"/>
   <circle cx="100" cy="100" r="82" fill="none" stroke="#ffffff22" stroke-width="1"/>
 </svg>"""
 
@@ -140,7 +140,15 @@ def render_text(info):
     )
 
 
-def render_html(info):
+def lunar_runtime(live):
+    """Inline one shared browser model to keep generated pages offline."""
+    if not live:
+        return ""
+    script = (BASE / "lunar-runtime.js").read_text(encoding="utf-8")
+    return "<script>\n" + script + "\n</script>"
+
+
+def render_html(info, live=False):
     when = info["when"].strftime("%Y-%m-%d %H:%M NPT")
     name = html.escape(info["name"])
     return """<!doctype html>
@@ -151,16 +159,18 @@ def render_html(info):
 <title>Moon Card — {name}</title>
 <style>
   :root {{ color-scheme: dark; }}
+  *, *::before, *::after {{ box-sizing: border-box; }}
   body {{ margin: 0; min-height: 100vh; display: grid; place-items: center;
          background: radial-gradient(circle at 50% 0%, #1b2440 0%, #0b1020 60%, #070a14 100%);
          color: #eef0f7; font-family: system-ui, sans-serif; }}
-  .card {{ width: min(92vw, 34rem); margin: 2rem; padding: 2rem; border-radius: 1.25rem;
+  .card {{ width: min(calc(100% - 2rem), 38rem); margin: 1rem; padding: clamp(1rem, 4vw, 2rem); border-radius: 1.25rem;
           background: #10162acc; border: 1px solid #ffffff1a;
           box-shadow: 0 18px 60px #0008; text-align: center; }}
   .eyebrow {{ margin: 0; text-transform: uppercase; letter-spacing: .18em;
              font-size: .72rem; color: #aab4d4; }}
   h1 {{ margin: .35rem 0 .1rem; font-size: clamp(1.8rem, 6vw, 2.6rem); }}
-  .when {{ margin: 0 0 1rem; color: #aab4d4; }}
+  .when {{ margin: 0 0 .25rem; color: #aab4d4; }}
+  .mode {{ margin: 0 0 1rem; color: #aab4d4; font-size: .74rem; }}
   .moon {{ width: min(58vw, 15rem); margin: 0 auto; filter: drop-shadow(0 0 24px #d9c78a33); }}
   .moon svg {{ width: 100%; height: auto; display: block; }}
   .stats {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem;
@@ -175,25 +185,29 @@ def render_html(info):
 </style>
 </head>
 <body>
-<main class="card">
+<main class="card"{live_attr}>
 <p class="eyebrow">The Moon · a phase card</p>
-<h1>{name}</h1>
-<p class="when">{when}</p>
+<h1 data-lunar-name>{name}</h1>
+<p class="when" data-lunar-when>{when}</p>
+<p class="mode" data-lunar-mode>Approximate · generated snapshot</p>
 <div class="moon">{svg}</div>
 <div class="stats">
-  <div><span>Illumination</span><strong>{illum:.1f}%</strong></div>
-  <div><span>Moon age</span><strong>{age:.1f} days</strong></div>
-  <div><span>Cycle</span><strong>{cycle:.0f}%</strong></div>
+  <div><span>Illumination</span><strong data-lunar-illumination>{illum:.1f}%</strong></div>
+  <div><span>Moon age</span><strong data-lunar-age>{age:.1f} days</strong></div>
+  <div><span>Cycle</span><strong data-lunar-cycle>{cycle:.0f}%</strong></div>
 </div>
-<p class="next">Next full moon: <strong>{next_full}</strong><br>
-Next new moon: <strong>{next_new}</strong></p>
-<p class="links"><a href="index.html">The Moon</a> · <a href="moonwater.html">Moonwater</a></p>
+<p class="next">Next full moon: <strong data-lunar-next-full>{next_full}</strong><br>
+Next new moon: <strong data-lunar-next-new>{next_new}</strong></p>
+<p class="links"><a href="index.html">Collection</a> · <a href="moonwater.html">Moonwater</a></p>
 </main>
+{runtime}
 </body>
 </html>
 """.format(
         name=name,
         when=when,
+        live_attr=' data-lunar-live data-lunar-title="Moon Card"' if live else "",
+        runtime=lunar_runtime(live),
         svg=moon_svg(info["fraction"]),
         illum=info["illumination"] * 100.0,
         age=info["age_days"],
@@ -211,7 +225,7 @@ def main():
 
     info = moon_info(parse_when(args.when))
     if args.html:
-        OUT.write_text(render_html(info), encoding="utf-8")
+        OUT.write_text(render_html(info, live=args.when is None), encoding="utf-8")
         print("wrote %s — %s, %.1f%% lit" % (OUT, info["name"], info["illumination"] * 100.0))
     else:
         print(render_text(info))
