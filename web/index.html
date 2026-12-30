@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The Moon — a small collection of moonlit code: a Moon Card with an approximate lunar phase, Moonwater, and The Lit Side, an interactive poem.">
+<meta name="description" content="The Moon — a small collection of moonlit code: a Moon Card with an approximate lunar phase, Moonwater, The Lit Side, and moon·term, an interactive poetic terminal.">
 <title>The Moon</title>
 <style>
   :root {
@@ -153,6 +153,7 @@
     background: rgba(255, 255, 255, .16);
     box-shadow: 22px 10px 0 rgba(143, 124, 90, .28), 8px 17px 0 rgba(255, 255, 255, .1);
   }
+  .glyph.terminal { display: grid; place-items: center; border-radius: 14px; color: var(--gold); background: #10192e; font: 650 26px/1 var(--mono); }
   .card h2 {
     margin: 0;
     font: italic 400 29px/1.1 var(--serif);
@@ -204,7 +205,7 @@
   <header>
     <p class="eyebrow">a small collection of moonlit code</p>
     <h1>The Moon</h1>
-    <p class="lede">A phase calculator, a quiet tide, and a poem you can touch. Three small, offline pieces written in standard-library Python and vanilla JavaScript.</p>
+    <p class="lede">A phase calculator, a quiet tide, a poem you can touch, and a terminal for the almost-said. Four small, offline pieces written in standard-library Python and vanilla JavaScript.</p>
   </header>
 
   <section class="cards" aria-label="Pieces">
@@ -225,6 +226,12 @@
       <h2>The Lit Side</h2>
       <p>An interactive anonymous poem in six movements — knock on the wall, turn the moon, wipe the glass, lean on a door.</p>
       <span class="go">Enter the poem →</span>
+    </a>
+    <a class="card" href="../moon-term/">
+      <span class="glyph terminal" aria-hidden="true">&gt;_</span>
+      <h2>moon·term</h2>
+      <p>A quiet terminal for the almost-said. Read the six sections, find constellations, or seal an unsent letter on your device.</p>
+      <span class="go">Open the terminal →</span>
     </a>
   </section>
 

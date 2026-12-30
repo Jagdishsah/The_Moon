@@ -11,12 +11,13 @@ Open the public site: https://moon.jagdishsah.com.np/
 ```text
 index.html             opens the interactive poem (home)
 CNAME                  custom domain: moon.jagdishsah.com.np
-web/index.html         collection index: Moon Card, Moonwater, The Lit Side
+web/index.html         collection index: Moon Card, Moonwater, The Lit Side, moon·term
 web/moon.html          generated Moon Card
 web/moonwater.html     generated Moonwater
 web/the-lit-side.html  The Lit Side (interactive poem)
 web/the-lit-side.css   poem styles
 web/the-lit-side.js    poem interactions
+moon-term/             poetic terminal (HTML, CSS, JavaScript)
 python/moon.py         Moon Card calculator and card generator
 python/moonwater.py    Moonwater generator (uses moon.py)
 python/lunar-runtime.js shared estimate, embedded in live generated pages
@@ -102,3 +103,7 @@ the poem's footer has a small `index.html` link to the collection index at
 It has a canvas starfield, a scroll progress rail, scroll-reveal lines, and
 full `prefers-reduced-motion` support. No build step, no external libraries,
 no network requests.
+
+## moon·term
+
+An offline poetic terminal for the almost-said, with the six sections, a constellation scene, and locally stored unsent letters. Open https://moon.jagdishsah.com.np/moon-term/ or read [the terminal README](moon-term/README.md). Drafts created on TempHost remain on that origin; the old version is available at https://temp.myzara.us.ci/moon-term/legacy.html.
